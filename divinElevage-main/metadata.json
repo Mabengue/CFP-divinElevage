@@ -1,0 +1,7 @@
+{
+  "name": "Divin Élevage",
+  "description": "Plateforme moderne de gestion d'élevage et d'agriculture durable.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
