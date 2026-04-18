@@ -66,17 +66,21 @@ const Products = () => {
     <div className="py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-8">
-          <div>
+          <motion.div 
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
             <p className="text-xs font-bold text-emerald-700 uppercase tracking-[0.3em] mb-4">Notre Boutique</p>
             <h1 className="text-4xl lg:text-5xl font-bold text-emerald-950">Nos Produits d'Exception</h1>
-          </div>
+          </motion.div>
           <div className="flex gap-4 overflow-x-auto pb-2 w-full md:w-auto">
             {categories.map((cat) => (
               <button
                 key={cat}
                 className={`px-6 py-2 rounded-full text-sm font-bold transition-all whitespace-nowrap ${cat === "Tous"
-                    ? "bg-emerald-900 text-white"
-                    : "bg-emerald-50 text-emerald-900 hover:bg-emerald-100"
+                  ? "bg-emerald-900 text-white"
+                  : "bg-emerald-50 text-emerald-900 hover:bg-emerald-100"
                   }`}
               >
                 {cat}
@@ -89,9 +93,11 @@ const Products = () => {
           {products.map((product, idx) => (
             <motion.div
               key={product.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.1 }}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ delay: idx * 0.1, duration: 0.5 }}
+              whileHover={{ y: -5 }}
               className="group bg-white rounded-3xl overflow-hidden border border-emerald-50 shadow-sm hover:shadow-xl transition-all"
             >
               <div className="relative h-64 overflow-hidden">
@@ -132,7 +138,7 @@ const Products = () => {
           ))}
         </div>
 
-        <div className="mt-20 bg-emerald-50 rounded-[3rem] p-12 lg:p-20 flex flex-col lg:grid lg:grid-cols-2 gap-12 items-center">
+        {/* <div className="mt-20 bg-emerald-50 rounded-[3rem] p-12 lg:p-20 flex flex-col lg:grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <h2 className="text-3xl font-bold text-emerald-950 mb-6">Abonnez-vous à notre panier fraîcheur</h2>
             <p className="text-emerald-900/60 mb-8 leading-relaxed">
@@ -157,7 +163,7 @@ const Products = () => {
               <p className="text-xs text-emerald-900/60">Partout en France sous 48h</p>
             </div>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );

@@ -1,8 +1,46 @@
-import React from 'react';
-import { motion } from 'motion/react';
+import React, { useState, useEffect } from 'react';
+import { motion, useMotionValue, useTransform, animate, AnimatePresence } from 'motion/react';
 import { Leaf, Users, ShieldCheck, Globe } from 'lucide-react';
 
+const Counter = ({ value, suffix = "" }: { value: number, suffix?: string }) => {
+  const count = useMotionValue(0);
+  const rounded = useTransform(count, Math.round);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    if (inView) {
+      const controls = animate(count, value, { duration: 2.5, ease: "easeOut" });
+      return controls.stop;
+    }
+  }, [inView, value, count]);
+
+  return (
+    <motion.div 
+      onViewportEnter={() => setInView(true)}
+      viewport={{ once: true }}
+      className="text-4xl font-bold mb-2 flex justify-center items-center"
+    >
+      <motion.span>{rounded}</motion.span>
+      <span>{suffix}</span>
+    </motion.div>
+  );
+};
+
 const About = () => {
+  const images = [
+    "../../../public/divinEtud1.jpg",
+    "../../../public/divin1.jpg",
+    "../../../public/divin2.jpg",
+    "../../../public/divin3.jpg"
+  ];
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % images.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [images.length]);
   return (
     <div className="py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -19,13 +57,20 @@ const About = () => {
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-16 items-center mb-32">
-          <div className="rounded-3xl overflow-hidden shadow-2xl">
-            <img
-              src="../../../public/divinEtud1.jpg"
-              alt="Our Farm"
-              className="w-full h-full object-cover"
-              referrerPolicy="no-referrer"
-            />
+          <div className="rounded-3xl overflow-hidden shadow-2xl relative h-[400px] lg:h-[500px]">
+            <AnimatePresence mode="popLayout">
+              <motion.img
+                key={currentImageIndex}
+                src={images[currentImageIndex]}
+                alt="Our Farm"
+                initial={{ opacity: 0, scale: 1.05 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.8 }}
+                className="w-full h-full object-cover absolute inset-0"
+                referrerPolicy="no-referrer"
+              />
+            </AnimatePresence>
           </div>
           <div className="space-y-8">
             <h2 className="text-3xl font-bold text-emerald-950">Notre Histoire</h2>
@@ -58,15 +103,15 @@ const About = () => {
         <div className="bg-emerald-900 rounded-[3rem] p-12 lg:p-20 text-white relative overflow-hidden">
           <div className="relative z-10 grid md:grid-cols-3 gap-12">
             <div className="text-center">
-              <div className="text-4xl font-bold mb-2">15k+</div>
+              <Counter value={15} suffix="k+" />
               <p className="text-white/60 uppercase text-xs tracking-widest">Hectares gérés</p>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold mb-2">50k+</div>
+              <Counter value={50} suffix="k+" />
               <p className="text-white/60 uppercase text-xs tracking-widest">Animaux suivis</p>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold mb-2">98%</div>
+              <Counter value={98} suffix="%" />
               <p className="text-white/60 uppercase text-xs tracking-widest">Satisfaction client</p>
             </div>
           </div>

@@ -28,7 +28,7 @@ const Hero = () => {
             <p className="text-lg text-emerald-900/70 leading-relaxed mb-10 max-w-xl">
               Optimisez la gestion de votre exploitation avec une plateforme intelligente alliant respect des traditions et technologies de pointe. Suivez votre cheptel en temps réel.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
+            {/* <div className="flex flex-col sm:flex-row gap-4">
               <button className="bg-emerald-900 text-white px-8 py-4 rounded-xl font-bold hover:bg-emerald-800 transition-all flex items-center justify-center gap-2 group">
                 Commencer maintenant
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -36,7 +36,7 @@ const Hero = () => {
               <button className="bg-white text-emerald-900 border-2 border-emerald-100 px-8 py-4 rounded-xl font-bold hover:bg-emerald-50 transition-all">
                 Découvrir la démo
               </button>
-            </div>
+            </div> */}
           </motion.div>
 
           <motion.div
@@ -78,11 +78,18 @@ const Mission = () => {
   return (
     <section className="py-24 bg-emerald-50/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <p className="text-xs font-bold text-emerald-700 uppercase tracking-[0.3em] mb-4">Notre Mission</p>
-        <h2 className="text-4xl font-bold text-emerald-950 mb-6">Redéfinir l'agriculture et l'elevage plus durable</h2>
-        <p className="text-emerald-900/60 max-w-2xl mx-auto leading-relaxed">
-          Divin Élevage n'est pas qu'un ranch, c'est une vision. Nous croyons en un équilibre parfait entre le bien-être animal, la préservation des sols et la performance technologique.
-        </p>
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.6 }}
+        >
+          <p className="text-xs font-bold text-emerald-700 tracking-[0.3em] mb-4">Notre Mission</p>
+          <h2 className="text-4xl font-bold text-emerald-950 mb-6">Redéfinir l'agriculture et l'elevage plus durable</h2>
+          <p className="text-emerald-900/60 max-w-2xl mx-auto leading-relaxed">
+            Divin Élevage n'est pas qu'un ranch, c'est une vision. Nous croyons en un équilibre parfait entre le bien-être animal, la préservation des sols et la performance technologique.
+          </p>
+        </motion.div>
 
         <div className="grid md:grid-cols-3 gap-8 mt-16">
           {[
@@ -104,7 +111,11 @@ const Mission = () => {
           ].map((feature, idx) => (
             <motion.div
               key={idx}
-              whileHover={{ y: -10 }}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ delay: idx * 0.2 }}
+              whileHover={{ y: -10, scale: 1.02 }}
               className="bg-white p-10 rounded-3xl shadow-sm border border-emerald-50 text-left"
             >
               <div className="bg-emerald-50 w-16 h-16 rounded-2xl flex items-center justify-center text-emerald-700 mb-8">

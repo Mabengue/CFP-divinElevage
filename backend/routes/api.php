@@ -18,6 +18,9 @@ Route::prefix('auth')->group(function () {
     Route::post('/login',    [AuthController::class, 'login'])->name('login');
 });
 
+// ─── Route publique : Contact ────────────────────────────────────────────────
+Route::post('/contact', [\App\Http\Controllers\ContactController::class, 'send']);
+
 
 // ─── Routes protégées par Sanctum ────────────────────────────────────────────
 Route::middleware('auth:sanctum')->group(function () {

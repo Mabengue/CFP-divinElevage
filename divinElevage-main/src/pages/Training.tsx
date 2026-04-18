@@ -89,10 +89,11 @@ const Training = () => {
           {courses.map((course, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ delay: idx * 0.1, type: "spring", stiffness: 100 }}
+              whileHover={{ y: -10 }}
               className="bg-white rounded-3xl overflow-hidden border border-emerald-50 shadow-sm hover:shadow-xl transition-all group"
             >
               <div className="h-48 overflow-hidden">

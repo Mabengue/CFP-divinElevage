@@ -378,7 +378,7 @@ const Footer = () => {
         </div>
 
         <div className="flex flex-col md:flex-row justify-between items-center pt-10 border-t border-white/10 gap-6">
-          <p className="text-white/40 text-sm">© 2024 Divin Élevage. Tous droits réservés.</p>
+          <p className="text-white/40 text-sm">© 2026 Divin Élevage. Tous droits réservés.</p>
           <div className="flex gap-8 text-sm text-white/40">
             <a href="#" className="hover:text-white transition-colors">Mentions Légales</a>
             <a href="#" className="hover:text-white transition-colors">Politique de Confidentialité</a>
