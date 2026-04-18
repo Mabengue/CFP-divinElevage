@@ -1,20 +1,44 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Maximize2, Heart } from 'lucide-react';
+import api from '../services/api';
 
 const Gallery = () => {
-  const images = [
-    { id: 1, src: "../../public/vie1.jpg", title: "Matinée au pâturage", size: "large" },
-    { id: 2, src: "../../public/vie2.jpg", title: "Communion entre nos animaux", size: "small" },
-    { id: 3, src: "../../public/vie3.jpg", title: "Nos lapins curieuses", size: "small" },
-    { id: 4, src: "../../public/vie4.jpg", title: "Le vieux moulin", size: "medium" },
-    { id: 5, src: "../../public/vie5.jpg", title: "Nos poules", size: "medium" },
-    { id: 6, src: "../../public/vie6.jpg", title: "Nos champs", size: "large" },
-    { id: 7, src: "../../public/vie7.jpg", title: "Nos chevre  ", size: "small" },
-    { id: 8, src: "../../public/vie8.jpg", title: "Nos Canard ", size: "small" },
-    { id: 9, src: "../../public/vie9.jpg", title: "Nos Oeufs", size: "small" },
+  const [dynamicImages, setDynamicImages] = useState<any[]>([]);
+  const [displayCount, setDisplayCount] = useState(6);
 
+  useEffect(() => {
+    api.get('/carousel-images/active')
+      .then((res) => {
+        if (res.data && res.data.length > 0) {
+          const formatted = res.data.map((img: any) => {
+            const baseUrl = import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:8000';
+            return {
+              id: 'dyn_' + img.id,
+              src: baseUrl + img.image_path,
+              title: img.title || "Divin Elevage",
+            };
+          });
+          setDynamicImages(formatted);
+        }
+      })
+      .catch((err) => console.error(err));
+  }, []);
+
+  const staticImages = [
+    { id: 1, src: "../../public/vie1.jpg", title: "Matinée au pâturage" },
+    { id: 2, src: "../../public/vie2.jpg", title: "Communion entre nos animaux" },
+    { id: 3, src: "../../public/vie3.jpg", title: "Nos lapins curieuses" },
+    { id: 4, src: "../../public/vie4.jpg", title: "Le vieux moulin" },
+    { id: 5, src: "../../public/vie5.jpg", title: "Nos poules" },
+    { id: 6, src: "../../public/vie6.jpg", title: "Nos champs" },
+    { id: 7, src: "../../public/vie7.jpg", title: "Nos chevres" },
+    { id: 8, src: "../../public/vie8.jpg", title: "Nos canards" },
+    { id: 9, src: "../../public/vie9.jpg", title: "Nos oeufs" },
   ];
+
+  const images = [...dynamicImages, ...staticImages];
+  const displayedImages = images.slice(0, displayCount);
 
   return (
     <div className="py-20">
@@ -33,7 +57,7 @@ const Gallery = () => {
         </motion.div>
 
         <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
-          {images.map((img, idx) => (
+          {displayedImages.map((img, idx) => (
             <motion.div
               key={img.id}
               initial={{ opacity: 0, scale: 0.8, y: 20 }}
@@ -68,11 +92,16 @@ const Gallery = () => {
           ))}
         </div>
 
-        <div className="mt-20 text-center">
-          <button className="bg-emerald-900 text-white px-10 py-4 rounded-xl font-bold hover:bg-emerald-800 transition-all shadow-lg shadow-emerald-900/20">
-            Charger plus d'images
-          </button>
-        </div>
+        {displayCount < images.length && (
+          <div className="mt-20 text-center">
+            <button 
+              onClick={() => setDisplayCount(prev => prev + 6)}
+              className="bg-emerald-900 text-white px-10 py-4 rounded-xl font-bold hover:bg-emerald-800 transition-all shadow-lg shadow-emerald-900/20"
+            >
+              Charger plus d'images
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -21,6 +21,11 @@ Route::prefix('auth')->group(function () {
 // ─── Route publique : Contact ────────────────────────────────────────────────
 Route::post('/contact', [\App\Http\Controllers\ContactController::class, 'send']);
 
+// ─── Routes publiques : Page d'accueil, Boutique et Commandes ───────────────
+Route::get('/carousel-images/active', [\App\Http\Controllers\CarouselImageController::class, 'active']);
+Route::get('/products', [\App\Http\Controllers\ProductController::class, 'index']);
+Route::get('/products/{id}', [\App\Http\Controllers\ProductController::class, 'show']);
+Route::post('/orders', [\App\Http\Controllers\OrderController::class, 'store']);
 
 // ─── Routes protégées par Sanctum ────────────────────────────────────────────
 Route::middleware('auth:sanctum')->group(function () {
@@ -40,4 +45,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('users',                  UserController::class);
     Route::apiResource('aliments',               AlimentController::class);
     Route::apiResource('stock-movements',        StockMovementController::class);
+
+    // Boutique & Images Accueil
+    Route::apiResource('carousel-images',        \App\Http\Controllers\CarouselImageController::class);
+    Route::apiResource('products',               \App\Http\Controllers\ProductController::class)->except(['index', 'show']);
+    
+    // Commandes (Lecture et Mise à jour du statut)
+    Route::get('/orders',                        [\App\Http\Controllers\OrderController::class, 'index']);
+    Route::get('/orders/{id}',                   [\App\Http\Controllers\OrderController::class, 'show']);
+    Route::put('/orders/{id}/status',            [\App\Http\Controllers\OrderController::class, 'updateStatus']);
 });

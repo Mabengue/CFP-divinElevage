@@ -14,7 +14,10 @@ import {
   PackageCheck,
   Scale,
   Menu,
-  X
+  X,
+  Image as ImageIcon,
+  Store,
+  ShoppingCart
 } from 'lucide-react';
 import { Link, useLocation, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
@@ -79,7 +82,7 @@ export default function Dashboard() {
           </button>
         </div>
 
-        <nav className="flex-1 space-y-2">
+        <nav className="flex-1 space-y-2 overflow-y-auto pr-2 pb-2">
           <SidebarItem
             icon={<LayoutDashboard className="w-5 h-5" />}
             label="Tableau de bord"
@@ -134,6 +137,28 @@ export default function Dashboard() {
             label="Employés"
             to="/dashboard/employes"
             active={location.pathname === '/dashboard/employes'}
+            onClick={closeSidebar}
+          />
+          <div className="pt-4 mt-4 border-t border-emerald-800/50"></div>
+          <SidebarItem
+            icon={<ImageIcon className="w-5 h-5" />}
+            label="Images Accueil"
+            to="/dashboard/carousel-images"
+            active={location.pathname === '/dashboard/carousel-images'}
+            onClick={closeSidebar}
+          />
+          <SidebarItem
+            icon={<Store className="w-5 h-5" />}
+            label="Boutique"
+            to="/dashboard/products"
+            active={location.pathname === '/dashboard/products'}
+            onClick={closeSidebar}
+          />
+          <SidebarItem
+            icon={<ShoppingCart className="w-5 h-5" />}
+            label="Commandes"
+            to="/dashboard/commandes"
+            active={location.pathname.startsWith('/dashboard/commandes')}
             onClick={closeSidebar}
           />
         </nav>

@@ -49,6 +49,13 @@ import StockUpdate from './pages/dashboard/Stocks/update';
 
 import Profile from './pages/dashboard/Profile';
 
+// E-Commerce & Vitrine
+import CarouselImagesIndex from './pages/dashboard/CarouselImages/index';
+import ProductsIndex from './pages/dashboard/Products/index';
+import ProductsCreate from './pages/dashboard/Products/create';
+import ProductsUpdate from './pages/dashboard/Products/update';
+import CommandesIndex from './pages/dashboard/Commande/index';
+
 export default function App() {
   return (
     <Router>
@@ -114,6 +121,13 @@ export default function App() {
             <Route path="stocks/update/:slug" element={<StockUpdate />} />
 
             <Route path="profil" element={<Profile />} />
+
+            {/* Vitrine & E-Commerce */}
+            <Route path="carousel-images" element={<CarouselImagesIndex />} />
+            <Route path="products" element={<ProductsIndex />} />
+            <Route path="products/create" element={<ProductsCreate />} />
+            <Route path="products/update/:id" element={<ProductsUpdate />} />
+            <Route path="commandes" element={<CommandesIndex />} />
           </Route>
 
           {/* Fallback */}
