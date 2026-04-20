@@ -47,7 +47,7 @@ const Hero = () => {
           >
             <div className="relative rounded-3xl overflow-hidden shadow-2xl">
               <img
-                src="../../../public/divin1.jpg"
+                src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2000&auto=format&fit=crop"
                 alt="Modern Farm"
                 className="w-full h-full object-cover aspect-square"
                 referrerPolicy="no-referrer"

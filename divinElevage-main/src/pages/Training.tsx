@@ -9,21 +9,21 @@ const Training = () => {
       duration: "3 mois",
       level: "Débutant à Intermédiaire",
       desc: "Apprenez les bases de la gestion de troupeau avec les outils numériques de pointe.",
-      img: "../../../public/modern1.jpg"
+      img: "https://images.unsplash.com/photo-1558449028-b53a39d100fc?q=80&w=800&auto=format&fit=crop"
     },
     {
       title: "Agriculture Régénérative",
       duration: "6 mois",
       level: "Avancé",
       desc: "Maîtrisez les techniques de restauration des sols et d'agriculture durable.",
-      img: "../../../public/agriregenerative.jpg"
+      img: "https://images.unsplash.com/photo-1560493676-04071c5f467b?q=80&w=800&auto=format&fit=crop"
     },
     {
       title: "Transformation Laitière",
       duration: "2 mois",
       level: "Tous niveaux",
       desc: "De la traite à l'affinage : apprenez à créer des produits laitiers d'exception.",
-      img: "../../../public/lait.jpg"
+      img: "https://images.unsplash.com/photo-1550583724-b2692b85b150?q=80&w=800&auto=format&fit=crop"
     }
   ];
 
@@ -69,7 +69,7 @@ const Training = () => {
           >
             <div className="rounded-[3rem] overflow-hidden shadow-2xl border-8 border-white">
               <img
-                src="../../../public/divin2.jpg"
+                src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?q=80&w=1000&auto=format&fit=crop"
                 alt="Formation Agricole"
                 className="w-full h-full object-cover aspect-[4/5]"
                 referrerPolicy="no-referrer"

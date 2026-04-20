@@ -28,10 +28,10 @@ const Counter = ({ value, suffix = "" }: { value: number, suffix?: string }) => 
 
 const About = () => {
   const images = [
-    "../../../public/divinEtud1.jpg",
-    "../../../public/divin1.jpg",
-    "../../../public/divin2.jpg",
-    "../../../public/divin3.jpg"
+    "https://images.unsplash.com/photo-1516253593875-bd7ba052fbc5?q=80&w=1000&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1595008502014-93278ced1e9d?q=80&w=1000&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1500595046743-cd271d694d30?q=80&w=1000&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1495107334309-fcf20504a5ab?q=80&w=1000&auto=format&fit=crop"
   ];
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
